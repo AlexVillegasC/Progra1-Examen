@@ -1,8 +1,9 @@
-#pragma once
+﻿#pragma once
 #include <vector>
 #include <string>
 #include "TomatoesRepository.h"
 #include "IngredientSelector.h"
+#include "MeatRepository.h"
 
 class PizzaBuilder {
 public:
@@ -10,16 +11,24 @@ public:
 
     void BuildPizza();
     void DisplayFinalPizza() const;
-
+   
 private:
+
     void SelectTomatoes();
-    void SelectCheese();
-    void SelectHerb();
+   // void SelectCheese();
+    //void SelectHerb();
     void SelectMeat();
 
     TomatoesRepository tomatoRepo_;
+	MeatRepository meatRepo_;
     std::vector<std::string> selectedIngredients_;
 
+
+
     const std::vector<std::string> availableTomatoes_ = {"Cherry", "Roma", "Beefsteak", "Heirloom", "Grape"};
-    const std::vector<std::string> availableCheeses_ = {"Mozzarella", "Cheddar", "Parmesan", "Cream Cheese", "Gouda", "Blue Cheese", "Feta"};
+    const std::vector<std::string> availableMeat_ = { "Pepperoni", "Bacon", "Chicken", "Shrimp", "Mignon", "Ham", "Sausage", "Prosciutto"};
+
+
+
+   
 };
