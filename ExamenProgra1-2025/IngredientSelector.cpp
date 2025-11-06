@@ -41,3 +41,10 @@ bool IngredientSelector<TRepository>::AddIngredientToPizza(const std::string& in
 #include "TomatoesRepository.h"
 
 template class IngredientSelector<TomatoesRepository>;
+
+#include "MeatsRepository.h"
+
+template class IngredientSelector<MeatsRepository>;
+
+#include "HerbsRepository.h"    
+template class IngredientSelector<HerbsRepository>; 
