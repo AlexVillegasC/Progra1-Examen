@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include "TomatoesRepository.h"
+#include "CheeseRepository.h"
 #include "IngredientSelector.h"
 
 class PizzaBuilder {
@@ -17,9 +18,14 @@ private:
     void SelectHerb();
     void SelectMeat();
 
+    // Repositorios
     TomatoesRepository tomatoRepo_;
+    CheeseRepository cheeseRepo_;
+
+    // Ingredientes seleccionados
     std::vector<std::string> selectedIngredients_;
 
-    const std::vector<std::string> availableTomatoes_ = {"Cherry", "Roma", "Beefsteak", "Heirloom", "Grape"};
-    const std::vector<std::string> availableCheeses_ = {"Mozzarella", "Cheddar", "Parmesan", "Cream Cheese", "Gouda", "Blue Cheese", "Feta"};
+    // Listas disponibles
+    const std::vector<std::string> availableTomatoes_ = { "Cherry", "Roma", "Beefsteak", "Heirloom", "Grape" };
+    const std::vector<std::string> availableCheeses_ = { "Mozzarella", "Cheddar", "Parmesan", "Cream Cheese", "Gouda", "Blue Cheese", "Feta" };
 };
