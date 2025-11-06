@@ -55,7 +55,7 @@ void PizzaBuilder::SelectTomatoes() {
 
 void PizzaBuilder::SelectMeat() {
     std::cout << "\n--- Selecting Meat ---" << std::endl;
-    MeatRepository meatRepo("Meat.txt");
+    MeatRepository meatRepo("meat.txt");
     const std::vector<std::string> availableMeat_ = {"Chicken", "Beef", "Pork", "Salami", "Ham"};
     IngredientSelector<MeatRepository> selector(meatRepo, availableMeat_, "meat");
     while (true) {
