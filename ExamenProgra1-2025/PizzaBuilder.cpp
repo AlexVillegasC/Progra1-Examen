@@ -1,26 +1,28 @@
 ﻿#include "PizzaBuilder.h"
+#include "IngredientSelector.h"
+#include <limits>
 #include <iostream>
 
-PizzaBuilder::PizzaBuilder() {
-}
+PizzaBuilder::PizzaBuilder() {}
 
 void PizzaBuilder::BuildPizza() {
     std::cout << "=== Pizza Builder ===" << std::endl;
     std::cout << "Let's build your pizza!" << std::endl;
 
     SelectTomatoes();
+    SelectCheese();
+    //SelectHerb();
+    //SelectMeat();
 
-    // TODO
-    //SelectCheese();
-    //SelectHerbs();
-    //SelectMeats();
+    DisplayFinalPizza();
 }
 
 void PizzaBuilder::DisplayFinalPizza() const {
     std::cout << "\n=== Your Pizza ===" << std::endl;
     if (selectedIngredients_.empty()) {
         std::cout << "No ingredients selected." << std::endl;
-    } else {
+    }
+    else {
         std::cout << "Your pizza contains:" << std::endl;
         for (const auto& ingredient : selectedIngredients_) {
             std::cout << "- " << ingredient << std::endl;
@@ -29,10 +31,8 @@ void PizzaBuilder::DisplayFinalPizza() const {
 }
 
 void PizzaBuilder::SelectTomatoes() {
-
     std::cout << "\n--- Selecting Tomatoes ---" << std::endl;
 
-    // TODO: Reusar esta linea, pero con su propio Repositorio.
     IngredientSelector<TomatoesRepository> selector(tomatoRepo_, availableTomatoes_, "tomato");
 
     while (true) {
@@ -48,10 +48,44 @@ void PizzaBuilder::SelectTomatoes() {
 
         selector.AddIngredientToPizza(userChoice, selectedIngredients_);
     }
+
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-// TODO:  Crear cada uno su parte. ☝️ toma el ejemplo de  SelectTomatoes y crea tu propia implementación.
+void PizzaBuilder::SelectMeat() {
+    std::cout << "\n--- Selecting Meats ---" << std::endl;
 
+    IngredientSelector <MeatsRepository> selector(meatRepo_, availableMeats_, "meats");
+
+    while (true) {
+        selector.DisplayAvailableIngredients();
+
+        std::cout << "\nEnter meats type (or 'done' to finish): ";
+        std::string userChoice;
+        std::getline(std::cin, userChoice);
+
+        if (userChoice == "done" || userChoice == "DONE") {
+            break;
+        }
+
+        selector.AddIngredientToPizza(userChoice, selectedIngredients_);
+    }
+
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+//void PizzaBuilder::SelectCheese() {
+// // Resolver.    
+//}
+//
+//void PizzaBuilder::SelectHerb() {
+//    // Resolver.    
+//}
+//
+//void PizzaBuilder::SelectMeat() {
+//    // Resolver.    
+//}
 
 //void PizzaBuilder::SelectCheese() {
 // // Resolver.    
