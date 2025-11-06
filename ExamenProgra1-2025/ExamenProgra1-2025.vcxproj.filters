@@ -30,6 +30,11 @@
     <ClCompile Include="TomatoesRepository.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MeatsRepository.cpp">
+    <ClCompile Include="CheeseRepository.cpp">
+    <ClCompile Include="HerbsRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DataLoader.h">
@@ -44,8 +49,19 @@
     <ClInclude Include="TomatoesRepository.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="MeatsRepository.h">
+    <ClInclude Include="CheeseRepository.h">
+    <ClInclude Include="HerbsRepository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="tomatoes.txt" />
+    <Text Include="cheese.txt" />
+    <Text Include="herbs.txt" />
+    <Text Include="meats.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
   </ItemGroup>
 </Project>

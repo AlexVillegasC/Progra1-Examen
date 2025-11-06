@@ -1,6 +1,6 @@
 #include "IngredientSelector.h"
 #include <iostream>
-
+#include "HerbsRepository.h"
 template<typename TRepository>
 IngredientSelector<TRepository>::IngredientSelector(TRepository& repository, const std::vector<std::string>& availableItems, const std::string& ingredientType)
     : repository_(repository), availableItems_(availableItems), ingredientType_(ingredientType) {
@@ -39,5 +39,13 @@ bool IngredientSelector<TRepository>::AddIngredientToPizza(const std::string& in
 }
 
 #include "TomatoesRepository.h"
+#include "MeatsRepository.h"     
+template class IngredientSelector<TomatoesRepository>;
+template class IngredientSelector<MeatsRepository>;
+#include "CheeseRepository.h"
 
+template class IngredientSelector<TomatoesRepository>;
+template class IngredientSelector<CheeseRepository>;    
+#include "HerbsRepository.h"    
+template class IngredientSelector<HerbsRepository>;
 template class IngredientSelector<TomatoesRepository>;
